@@ -1,0 +1,30 @@
+.stats-section {
+  padding: 80px 0;
+  background: #f8fafc;
+}
+
+.stats-container {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 24px;
+}
+
+.stats-card {
+  width: 260px;
+  background: #fff;
+  border-radius: 20px;
+  padding: 30px;
+  text-align: center;
+
+  border-top: 4px solid #2563eb;
+
+  box-shadow: 0 4px 10px rgba(0,0,0,.08);
+
+  transition: all .3s ease;
+}
+
+.stats-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px rgba(0,0,0,.12);
+}

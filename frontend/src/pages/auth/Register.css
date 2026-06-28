@@ -1,0 +1,377 @@
+/* ===============================
+   REGISTER PAGE
+================================= */
+
+.register-page {
+  min-height: 100vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 140px 20px 80px;
+
+  background: linear-gradient(
+    135deg,
+    #0f172a 0%,
+    #1e1b4b 45%,
+    #2563eb 100%
+  );
+}
+
+/* ===============================
+   CARD
+================================= */
+
+.register-card {
+  width: 100%;
+  max-width: 520px;
+
+  background: #fff;
+
+  border-radius: 22px;
+
+  padding: 45px;
+
+  box-shadow:
+    0 20px 40px rgba(15, 23, 42, .18),
+    0 10px 20px rgba(15, 23, 42, .08);
+
+  animation: fadeUp .45s ease;
+}
+
+/* ===============================
+   HEADER
+================================= */
+
+.register-header {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.register-logo {
+  width: 72px;
+  height: 72px;
+
+  margin: 0 auto 20px;
+
+  border-radius: 18px;
+
+  background: #eff6ff;
+
+  color: #2563eb;
+
+  font-size: 34px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.register-header h2 {
+  font-size: 2rem;
+  font-weight: 800;
+
+  color: #0f172a;
+
+  margin-bottom: 10px;
+}
+
+.register-header p {
+  color: #64748b;
+  font-size: 15px;
+}
+
+/* ===============================
+   FORM
+================================= */
+
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-row {
+  display: flex;
+  gap: 16px;
+}
+
+.form-row input {
+  flex: 1;
+}
+
+/* ===============================
+   INPUTS
+================================= */
+
+.register-form input {
+  width: 100%;
+
+  padding: 14px 16px;
+
+  border-radius: 12px;
+
+  border: 1px solid #dbe4ef;
+
+  background: #fff;
+
+  font-size: 15px;
+
+  transition: .25s;
+}
+
+.register-form input::placeholder {
+  color: #94a3b8;
+}
+
+.register-form input:focus {
+  outline: none;
+
+  border-color: #2563eb;
+
+  box-shadow: 0 0 0 4px rgba(37,99,235,.12);
+}
+
+/* ===============================
+   BUTTON
+================================= */
+
+.register-btn-page {
+  margin-top: 10px;
+
+  height: 54px;
+
+  border: none;
+
+  border-radius: 12px;
+
+  background: #2563eb;
+
+  color: white;
+
+  font-size: 16px;
+  font-weight: 600;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  cursor: pointer;
+
+  transition: .3s;
+}
+
+.register-btn:hover:not(:disabled) {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+
+  box-shadow: 0 12px 24px rgba(37,99,235,.28);
+}
+
+.register-btn:disabled {
+  cursor: not-allowed;
+  opacity: .8;
+}
+
+/* ===============================
+   SPINNER
+================================= */
+
+.spinner {
+  width: 18px;
+  height: 18px;
+
+  border-radius: 50%;
+
+  border: 2px solid rgba(255,255,255,.35);
+  border-top: 2px solid white;
+
+  animation: spin .8s linear infinite;
+}
+
+/* ===============================
+   FOOTER
+================================= */
+
+.register-footer {
+  margin-top: 30px;
+
+  text-align: center;
+
+  color: #64748b;
+
+  font-size: 14px;
+}
+
+.register-footer a {
+  margin-left: 8px;
+
+  color: #2563eb;
+
+  text-decoration: none;
+
+  font-weight: 600;
+
+  transition: .25s;
+}
+
+.register-footer a:hover {
+  color: #1d4ed8;
+}
+
+/* ===============================
+   ERROR
+================================= */
+
+.register-error {
+  margin-bottom: 20px;
+
+  padding: 14px;
+
+  border-radius: 10px;
+
+  background: #fef2f2;
+
+  border: 1px solid #fecaca;
+
+  color: #dc2626;
+
+  text-align: center;
+
+  font-size: 14px;
+}
+
+/* ===============================
+   SUCCESS
+================================= */
+
+.register-success {
+  text-align: center;
+
+  animation: fadeIn .35s ease;
+}
+
+.success-icon {
+  width: 90px;
+  height: 90px;
+
+  margin: auto auto 25px;
+
+  border-radius: 50%;
+
+  background: #dcfce7;
+
+  color: #16a34a;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-size: 42px;
+  font-weight: bold;
+}
+
+.register-success h2 {
+  color: #0f172a;
+  font-size: 2rem;
+  font-weight: 800;
+
+  margin-bottom: 15px;
+}
+
+.register-success p {
+  color: #64748b;
+  line-height: 1.7;
+}
+
+.register-success strong {
+  display: block;
+
+  margin: 15px 0;
+
+  font-size: 18px;
+
+  color: #2563eb;
+}
+
+/* ===============================
+   ANIMATIONS
+================================= */
+
+@keyframes spin {
+
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+
+}
+
+@keyframes fadeUp {
+
+  from {
+
+    opacity: 0;
+    transform: translateY(30px);
+
+  }
+
+  to {
+
+    opacity: 1;
+    transform: translateY(0);
+
+  }
+
+}
+
+@keyframes fadeIn {
+
+  from {
+
+    opacity: 0;
+    transform: scale(.95);
+
+  }
+
+  to {
+
+    opacity: 1;
+    transform: scale(1);
+
+  }
+
+}
+
+/* ===============================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 576px) {
+
+  .register-card {
+
+    padding: 30px 24px;
+
+  }
+
+  .form-row {
+
+    flex-direction: column;
+
+    gap: 18px;
+
+  }
+
+  .register-header h2 {
+
+    font-size: 1.7rem;
+
+  }
+
+}

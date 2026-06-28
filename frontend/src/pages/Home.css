@@ -1,0 +1,376 @@
+/* src/pages/Home.css */
+
+.custom-hero {
+  /* Модерен преливащ фон за началното съдържание */
+  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #2563eb 100%);
+  padding-top: 160px;
+  /* Място под големия хедър */
+  padding-bottom: 120px;
+  min-height: 85vh;
+  display: flex;
+  align-items: center;
+  color: #ffffff;
+  overflow: hidden;
+  position: relative;
+}
+
+.custom-hero h1 {
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #ffffff;
+  margin-bottom: 25px;
+}
+
+.custom-hero p {
+  font-size: 1.2rem;
+  color: #cbd5e1;
+  margin-bottom: 40px;
+  line-height: 1.6;
+}
+
+.hero-buttons .main-btn {
+  padding: 14px 35px;
+  font-weight: 600;
+  border-radius: 8px;
+}
+
+/* ==========================================================================
+   СЕКЦИЯ ВЪЗМОЖНОСТИ (FEATURES CARDS)
+   ========================================================================== */
+
+.features-section {
+  background-color: #f8fafc;
+  /* Светъл, чист фон под тъмния Hero градиент */
+  padding: 100px 0;
+}
+
+.section-title {
+  margin-bottom: 60px;
+}
+
+.section-title h2 {
+  font-size: 2.5rem;
+  color: #0f172a;
+  font-weight: 800;
+  margin-bottom: 15px;
+}
+
+.section-title p {
+  font-size: 1.1rem;
+  color: #64748b;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Дизайн на самите картички */
+.feature-card {
+  background: #ffffff;
+  padding: 40px 30px;
+  border-radius: 16px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  border: 1px solid #e2e8f0;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  /* Плавна и естествена анимация */
+  height: 100%;
+  /* За да са равни по височина */
+  position: relative;
+}
+
+/* ЕФЕКТЪТ, КОЙТО ИСКАШ: Мърдане нагоре и добавяне на готина сянка при ховър */
+.feature-card:hover {
+  transform: translateY(-12px);
+  /* Измества картичката нагоре */
+  box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.1), 0 10px 10px -5px rgba(15, 23, 42, 0.04);
+  border-color: #2563eb;
+  /* Лека синя рамка при ховър */
+}
+
+/* Стил за иконите вътре в картичките */
+.feature-icon {
+  width: 60px;
+  height: 60px;
+  background-color: #eff6ff;
+  /* Много бледо синьо */
+  color: #2563eb;
+  /* Технологично синьо */
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  margin-bottom: 25px;
+  transition: all 0.3s ease;
+}
+
+/* При ховър на картичката, иконата става изцяло синя с бял символ */
+.feature-card:hover .feature-icon {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+.feature-card h3 {
+  font-size: 1.3rem;
+  color: #0f172a;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.feature-card p {
+  font-size: 0.95rem;
+  color: #64748b;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+.stats-divider {
+  margin-top: 90px;
+  position: absolute;
+  bottom: unset;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 85%;
+  height: 5px;
+
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(37, 99, 235, 0.2),
+      rgba(37, 99, 235, 0.6),
+      rgba(37, 99, 235, 0.2),
+      transparent);
+
+  .testimonials-section {
+    padding: 80px 0;
+    background: #f8fafc;
+  }
+}
+
+.testimonial-carousel {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding: 20px 10px;
+
+  scroll-snap-type: x mandatory;
+}
+
+.testimonials-section {
+  margin-top: 40px;
+}
+
+.testimonial-card {
+  min-width: 280px;
+  background: #fff;
+  border-radius: 18px;
+  padding: 24px;
+
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+
+  scroll-snap-align: start;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
+  transition: transform .3s ease;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-6px);
+}
+
+.quote-icon {
+  font-size: 26px;
+  color: #2563eb;
+  margin-bottom: 10px;
+}
+
+.stars {
+  display: flex;
+  gap: 3px;
+  color: #fbbf24;
+  margin-bottom: 10px;
+}
+
+.testimonial-text {
+  font-size: 14px;
+  color: #334155;
+  line-height: 1.5;
+}
+
+.testimonial-divider {
+  width: 80%;
+  height: 1px;
+  background: rgba(37, 99, 235, 0.15);
+  margin: 14px 0;
+}
+
+.testimonial-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #2563eb;
+  color: white;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.partners-section {
+  padding: 150px 0;
+  background: #ffffff;
+}
+
+.partners-carousel {
+  display: flex;
+  justify-content: center;   /* центриране */
+  align-items: center;
+  gap: 40px;
+
+  margin-top: 30px;
+
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+
+  /* скрива scrollbar (по желание) */
+  scrollbar-width: none;
+}
+
+.partners-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+/* ===== LOGO CARD ===== */
+.partner-logo {
+  flex: 0 0 auto;
+
+  width: 200px;
+  height: 100px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #f8fafc;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  border-radius: 16px;
+
+  padding: 20px;
+
+  scroll-snap-align: center;
+
+  transition: all 0.3s ease;
+}
+
+/* ===== LOGO IMAGE ===== */
+.partner-logo img {
+  max-width: 180px;
+  max-height:180px;
+
+  object-fit: contain;
+
+  filter: grayscale(100%);
+  opacity: 0.75;
+
+  transition: all 0.3s ease;
+}
+
+/* ===== HOVER EFFECT ===== */
+.partner-logo:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.08);
+  border-color: rgba(37, 99, 235, 0.2);
+}
+
+.partner-logo:hover img {
+  filter: grayscale(0%);
+  opacity: 1;
+}
+
+.contact-section {
+  padding: 80px 0;
+  background: #f8fafc;
+}
+
+.contact-form {
+  max-width: 600px;
+  margin: 40px auto 0;
+
+  background: #fff;
+  padding: 30px;
+  border-radius: 18px;
+
+  box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  border-radius: 10px;
+
+  outline: none;
+  font-size: 14px;
+
+  transition: 0.3s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.submit-btn {
+  width: 100%;
+  margin-top: 10px;
+
+  background: #2563eb;
+  color: white;
+
+  border: none;
+  padding: 12px;
+
+  border-radius: 10px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.submit-btn:hover {
+  background: #1d4ed8;
+}
+
+.error {
+  color: #ef4444;
+  font-size: 12px;
+}
+
+.success-msg {
+  margin-top: 10px;
+  color: #16a34a;
+  font-size: 14px;
+}

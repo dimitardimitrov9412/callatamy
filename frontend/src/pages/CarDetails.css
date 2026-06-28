@@ -1,0 +1,301 @@
+/* =========================
+   PAGE LAYOUT
+========================= */
+
+.car-details-page {
+    max-width: 1100px;
+    margin: 150px auto;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+}
+
+/* =========================
+   HEADER CARD
+========================= */
+
+.car-header-card {
+    background: #f4f6f8;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #e2e8f0;
+}
+
+.car-title {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #1e293b;
+}
+
+.car-meta {
+    display: flex;
+    gap: 20px;
+    color: #475569;
+}
+
+/* =========================
+   TABS
+========================= */
+
+.tabs {
+    display: flex;
+    gap: 10px;
+    border-bottom: 2px solid #e2e8f0;
+    margin-bottom: 20px;
+}
+
+.tab {
+    padding: 10px 15px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-weight: 600;
+    color: #64748b;
+    transition: 0.2s;
+}
+
+.tab:hover {
+    color: #0f172a;
+}
+
+.tab.active {
+    color: #2563eb;
+    border-bottom: 3px solid #2563eb;
+}
+
+/* =========================
+   SECTION WRAPPER
+========================= */
+
+.section {
+    margin-top: 10px;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.btn-primary {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 18px !important;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    min-width: 120px;
+    transition: 0.2s ease;
+}
+
+.btn-primary:hover {
+    background: #007bff;
+}
+
+.btn-primary.fuel-button {
+    margin-bottom: 20px !important;
+}
+
+.btn-cancel {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    min-width: 120px;
+    transition: 0.2s ease;
+}
+
+.btn-cancel:hover {
+    background-color: #b52a37;
+}
+
+.modal-actions button.btn-primary {
+    background: #007bff !important;
+    color: white !important;
+}
+
+.modal-actions button.btn-cancel {
+    background: #dc3545 !important;
+    color: white !important;
+}
+
+/* =========================
+   TABLES
+========================= */
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.data-table th {
+    background: #f1f5f9;
+    text-align: left;
+    padding: 12px;
+    font-size: 14px;
+    color: #334155;
+}
+
+.data-table td {
+    padding: 12px;
+    border-top: 1px solid #e2e8f0;
+    font-size: 14px;
+}
+
+.data-table tr:hover {
+    background: #f8fafc;
+}
+
+.highlight {
+    color: #16a34a;
+    font-weight: bold;
+}
+
+/* =========================
+   STATS
+========================= */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.stat-card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.stat-card h3 {
+    margin-bottom: 10px;
+    font-size: 16px;
+    color: #334155;
+}
+
+.stat-card p {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.stat-card.fuel p {
+    color: #f59e0b;
+}
+
+.stat-card.service p {
+    color: #ef4444;
+}
+
+.stat-card.total {
+    background: #0f172a;
+    color: white;
+}
+
+/* =========================
+   REMINDERS
+========================= */
+
+.reminders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.reminder-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    background: white;
+}
+
+.reminder-card.inactive {
+    opacity: 0.6;
+}
+
+.btn-active {
+    background: #16a34a;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn-inactive {
+    background: #6b7280;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* =========================
+   MODAL
+========================= */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+}
+
+.modal-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    width: 420px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.modal-card h2 {
+    margin-bottom: 15px;
+}
+
+.modal-card input,
+.modal-card textarea,
+.modal-card select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+/* =========================
+   LOADING / ERROR
+========================= */
+
+.page-loader {
+    padding: 40px;
+    text-align: center;
+}
+
+.page-error {
+    padding: 40px;
+    text-align: center;
+    color: red;
+}

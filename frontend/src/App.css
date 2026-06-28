@@ -1,0 +1,126 @@
+/* src/App.css */
+
+/* ==========================================================================
+   УЛТРА СИГУРЕН СВЕТЪЛ ХЕДЪР (ПРЕБОРИ СТИЛОВЕТЕ НА ТЕМПЛЕЙТА)
+   ========================================================================== */
+
+/* Слагаме 'header', за да сме сигурни, че нашият стил е с най-високо предимство */
+header.navbar-area, 
+header.navbar-area.sticky {
+  background-color: #ffffff !important;
+  background: #ffffff !important;
+  /* По-силна и плътна сянка, за да се откроява перфектно над фоновете отдолу */
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12) !important;
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 9999 !important;
+  transition: all 0.3s ease-in-out !important;
+}
+
+/* Намаляваме падинга, за да изглежда компактно и модерно */
+header.navbar-area .navbar {
+  padding: 8px 0 !important;
+  background: transparent !important; /* Махаме евентуални темплейтни фонове */
+}
+
+/* Логото */
+header.navbar-brand img,
+header.navbar-area .navbar-brand img {
+  max-height: 135px !important;
+  width: auto !important;
+  display: block !important;
+}
+
+/* Вертикално центриране на навигацията */
+header.navbar-area .navbar-nav {
+  align-items: center !important;
+}
+
+/* ==========================================================================
+   КОНТРАСТНИ ТЕКСТОВЕ И ЛИНКОВЕ (ТЪМНО СИНЬО / ЧЕРНО)
+   ========================================================================== */
+
+/* Подсигуряваме, че буквите са напълно тъмни и силно видими на белия фон */
+header.navbar-area .navbar-nav .nav-item a,
+header.navbar-area.sticky .navbar-nav .nav-item a {
+  color: #0f172a !important; /* Дълбок тъмен цвят за максимален контраст */
+  font-weight: 700 !important; /* По-плътни букви */
+  font-size: 20px !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transition: color 0.2s ease !important;
+}
+
+header.navbar-area .navbar-nav .nav-item a.register-btn,
+header.navbar-area.sticky .navbar-nav .nav-item a.register-btn {
+    color: #ffffff !important;
+}
+
+eader.navbar-area .navbar-nav .nav-item a.register-btn:hover,
+header.navbar-area.sticky .navbar-nav .nav-item a.register-btn:hover {
+    color: #ffffff !important; /* Принудително запазваме белия цвят на текста */
+}
+
+/* Цвят при посочване (hover) на обикновените текстови линкове */
+header.navbar-area .navbar-nav .nav-item a:hover,
+header.navbar-area.sticky .navbar-nav .nav-item a:hover {
+  color: #2563eb !important; /* Модерно технологично синьо */
+}
+
+/* ==========================================================================
+   КОРЕКЦИЯ НА БЪГОВЕТЕ И БУТОНИТЕ
+   ========================================================================== */
+
+/* Убиваме жълтата линия от абсолютно всички състояния на бутоните */
+header.navbar-area .navbar-nav .nav-item .main-btn::after,
+header.navbar-area .navbar-nav .nav-item a.main-btn::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* Размери за бутоните в менюто */
+header.navbar-area .navbar-nav .nav-item .nav-btn {
+  padding: 10px 24px !important;
+  font-size: 17px !important;
+  margin-left: 15px !important;
+  font-weight: 600 !important;
+  display: inline-block !important;
+}
+
+
+/* Бутон Регистрация - бял текст по подразбиране */
+header.navbar-area .navbar-nav .nav-item .register-btn {
+  color: #ffffff !important;
+  background-color: #2563eb !important; /* Основно синьо */
+}
+
+/* Ховър ефект за главните бутони */
+header.navbar-area .navbar-nav .nav-item .main-btn:hover {
+  text-decoration: none !important;
+  color: #ffffff !important;
+  background-color: #1d4ed8 !important; /* Малко по-тъмно синьо при ховър */
+  box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3) !important;
+}
+
+/* ==========================================================================
+   ГЛОБАЛНИ СТИЛОВЕ ЗА СТРАНИЦИТЕ
+   ========================================================================== */
+
+/* Лентата за нотификации */
+.global-notification {
+  background-color: #ffcc00 !important;
+  padding: 15px !important;
+  text-align: center !important;
+  font-weight: bold !important;
+  color: #000000 !important;
+  border-bottom: 2px solid #e6b800 !important;
+  position: relative !important;
+  z-index: 10000 !important;
+}
+
+/* Пълнеж под хедъра, за да не се застъпва съдържанието */
+.main-content-wrapper {
+  padding-top: 105px !important;
+}

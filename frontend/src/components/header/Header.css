@@ -1,0 +1,103 @@
+/* src/components/Header.css */
+
+.navbar-area {
+  transition: all 0.3s ease-in-out;
+  background: #fff !important;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 9999;
+}
+
+.navbar-area.sticky {
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+header.navbar-area .navbar {
+  display: flex !important;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0 !important;
+}
+
+/* Това е ключовото за раздалечаване на линковете */
+header.navbar-area .navbar-nav {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 25px !important; /* Това създава равномерно разстояние между всички линкове */
+}
+
+/* Стил за линковете */
+header.navbar-area .nav-item a {
+  color: #0f172a !important;
+  font-weight: 600 !important;
+  text-decoration: none;
+  font-size: 16px;
+}
+
+header.navbar-area .nav-item a:hover {
+  color: #2563eb !important;
+}
+
+/* Бутон за менюто на мобилни устройства */
+.navbar-toggler {
+  border: none;
+  background: transparent;
+}
+
+/* Скриване на менюто при малки екрани */
+@media (max-width: 991px) {
+  header.navbar-area .navbar-collapse {
+    display: none !important;
+  }
+  header.navbar-area .navbar-collapse.show {
+    display: block !important;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: #fff;
+    padding: 20px;
+    box-shadow: 0 10px 10px rgba(0,0,0,0.1);
+  }
+  header.navbar-area .navbar-nav {
+    flex-direction: column !important;
+    gap: 15px !important;
+  }
+}
+
+.avatar-item {
+  display: flex;
+  align-items: center;
+  margin: 0 10px !important;
+  cursor: pointer !important;
+}
+
+.user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #2563eb; /* син цвят */
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 16px;
+  text-transform: uppercase;
+  cursor: default;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+}
+
+.user-avatar:hover {
+  transform: scale(1.08);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.5);
+}
+
+.user-avatar:hover {
+    transform: scale(1.1);
+    transition: transform 0.2s;
+    filter: brightness(0.9);
+}
