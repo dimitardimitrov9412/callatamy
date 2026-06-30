@@ -6,7 +6,6 @@ export default function AlertBanner() {
     const [alerts, setAlerts] = useState([]);
     const [isVisible, setIsVisible] = useState(true);
     const navigate = useNavigate();
-    console.log('im in alertbanner');
 
     const fetchAlerts = async () => {
         const token = localStorage.getItem('token');

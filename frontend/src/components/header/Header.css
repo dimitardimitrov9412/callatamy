@@ -9,6 +9,10 @@
   z-index: 9999;
 }
 
+.user-avatar.logo-right {
+    cursor: pointer !important;
+}
+
 .navbar-area.sticky {
   box-shadow: 0 4px 10px rgba(0,0,0,0.08);
 }
@@ -38,6 +42,28 @@ header.navbar-area .nav-item a {
 
 header.navbar-area .nav-item a:hover {
   color: #2563eb !important;
+}
+
+/* .register-btn в style.css е едновременно:
+   1) ".navbar-nav .nav-item a"        -> бял текст (от hero/navbar контекст)
+   2) ".main-btn"                       -> бял текст, син background
+   а правилото "header.navbar-area .nav-item a { color: #0f172a !important; }"
+   по-горе е ПО-СПЕЦИФИЧЕН (header.navbar-area префикс) и печели — затова за
+   един кадър при logout/login (докато React размества DOM-а) "Регистрация"
+   се показва за момент в черно вместо бяло. Тук явно връщаме бял текст
+   само за register-btn, с по-висока специфичност от правилото по-горе. */
+header.navbar-area .nav-item a.register-btn {
+  color: #ffffff !important;
+}
+
+/* style.css дефинира за ВСЕКИ ".navbar-nav .nav-item a" едно ::before
+   с жълт фон (#fdd446), което се "разтваря" на hover. Аватарът ти живее
+   в <li className="nav-item avatar-item"><Link>, така че същия селектор
+   го хваща и него — оттам жълтата линия при hover. Изключваме само
+   avatar-item, без да пипаме другите линкове. */
+header.navbar-area .avatar-item a::before {
+  content: none !important;
+  display: none !important;
 }
 
 /* Бутон за менюто на мобилни устройства */
@@ -78,7 +104,7 @@ header.navbar-area .nav-item a:hover {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: #2563eb; /* син цвят */
+  background: #2563eb;
   color: #ffffff;
   display: flex;
   align-items: center;
@@ -86,18 +112,17 @@ header.navbar-area .nav-item a:hover {
   font-weight: 600;
   font-size: 16px;
   text-transform: uppercase;
-  cursor: default;
+  cursor: pointer;
   transition: all 0.2s ease;
   box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
 }
 
-.user-avatar:hover {
-  transform: scale(1.08);
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.5);
+.logo-link {
+  cursor: pointer !important;
 }
 
 .user-avatar:hover {
-    transform: scale(1.1);
-    transition: transform 0.2s;
-    filter: brightness(0.9);
+  transform: scale(1.1);
+  filter: brightness(0.9);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.5);
 }

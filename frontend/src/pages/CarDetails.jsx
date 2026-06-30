@@ -174,9 +174,8 @@ export default function CarDetails() {
             if (res.ok) {
                 setShowServiceModal(false);
                 setServiceForm({
-                    serviceType: "",
-                    description: "",
-                    price: "",
+                    liters: "",
+                    pricePerLiter: "",
                     odometer: "",
                     date: ""
                 });
@@ -337,23 +336,32 @@ export default function CarDetails() {
                         </thead>
 
                         <tbody>
-                            {refuelings.map(r => (
-                                <tr key={r._id}>
-                                    <td>{new Date(r.date).toLocaleDateString("bg-BG")}</td>
-                                    <td>{r.liters} л.</td>
-                                    {/* Изчислена цена за литър */}
-                                    <td style={{ fontWeight: 'bold' }}>
-                                        {(r.totalPrice / r.liters).toFixed(2)} €/л.
-                                    </td>
-                                    {/* Обща цена от базата */}
-                                    <td>{r.totalPrice.toFixed(2)} €</td>
+                            {refuelings && refuelings.map(r => {
+                                // Застраховаме се, че стойностите са числа
+                                const price = Number(r.totalPrice) || 0;
+                                const liters = Number(r.liters) || 0;
 
-                                    <td>{r.odometer} км</td>
-                                    <td className="highlight">
-                                        {r.averageConsumption ? `${r.averageConsumption} л.` : "-"}
-                                    </td>
-                                </tr>
-                            ))}
+                                // Смятаме цената за литър за таблицата
+                                const pricePerLiter = liters > 0 ? (price / liters).toFixed(2) : "0.00";
+
+                                return (
+                                    <tr key={r._id}>
+                                        <td>{r.date ? new Date(r.date).toLocaleDateString("bg-BG") : "-"}</td>
+                                        <td>{liters} л.</td>
+
+                                        <td style={{ fontWeight: 'bold' }}>
+                                            {pricePerLiter} €/л.
+                                        </td>
+
+                                        <td>{price.toFixed(2)} €</td>
+
+                                        <td>{r.odometer || 0} км</td>
+                                        <td className="highlight">
+                                            {r.averageConsumption ? `${r.averageConsumption} л.` : "-"}
+                                        </td>
+                                    </tr>
+                                );
+                            })}
                         </tbody>
                     </table>
                 </div>
@@ -477,11 +485,13 @@ export default function CarDetails() {
 
                             <input
                                 type="number"
-                                placeholder="Цена"
-                                value={refuelForm.totalPrice}
+                                step="0.01" // Позволява десетични числа (напр. 1.50)
+                                placeholder="Цена за литър (€)"
+                                value={refuelForm.pricePerLiter}
                                 onChange={(e) =>
-                                    setRefuelForm({ ...refuelForm, totalPrice: e.target.value })
+                                    setRefuelForm({ ...refuelForm, pricePerLiter: e.target.value })
                                 }
+                                required
                             />
 
                             <input
@@ -599,7 +609,7 @@ export default function CarDetails() {
                                 }
                             >
                                 <option>Винетка</option>
-                                <option>Гражданска</option>
+                                <option>Гражданска отговорност</option>
                                 <option>Технически преглед</option>
                                 <option>Смяна на масло</option>
                                 <option>Смяна на гуми</option>

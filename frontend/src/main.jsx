@@ -1,5 +1,5 @@
 import React from 'react'
-import ReactDOM from 'react-dom/client' // ЕТО ТОЗИ РЕД СЕ Е ИЗТРИЛ
+import ReactDOM from 'react-dom/client'
 import App from './App.jsx'
 
 // Новите стилове, които пренасяме от темплейта

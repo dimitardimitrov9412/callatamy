@@ -117,8 +117,8 @@ const Header = ({ token, handleLogout, isSticky, isMenuOpen, setIsMenuOpen, clos
                   )}
                   {token && (
                     <li className="nav-item avatar-item">
-                      <Link to="/profile">
-                        <div className="user-avatar" title={userName}>
+                      <Link className='logo-link' to="/profile">
+                        <div className="user-avatar logo-right" title={userName}>
                           {firstLetter}
                         </div>
                       </Link>

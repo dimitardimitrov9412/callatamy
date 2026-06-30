@@ -8,7 +8,7 @@ const User = require('../models/User');
 
 // Конфигурация на имейл транспортера
 const transporter = nodemailer.createTransport({
-    host: "smtp.abv.bg", // Или Mailtrap, както се разбрахме по-горе
+    host: "smtp.abv.bg",
     port: 465,
     secure: true,
     auth: {

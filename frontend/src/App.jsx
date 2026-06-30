@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Link, useNavigate } from 'react-router-dom';
 import { io } from 'socket.io-client';
 import Footer from './components/Footer/Footer';
 import Header from './components/Header/Header';
@@ -8,11 +8,10 @@ import AdminDashboard from "./components/admin/AdminDashboard";
 import CarDetails from "./pages/CarDetails";
 import AlertBanner from "./components/AlertBanner";
 import Profile from "./pages/Profile";
+import NotFound from './pages/NotFound';
 
-// Импортираме нашия почистен CSS файл
 import './App.css';
 
-// Страници
 import Home from './pages/Home';
 import Login from './pages/auth/Login';
 import Register from './pages/auth/Register';
@@ -22,7 +21,10 @@ import ServiceRecords from './pages/ServiceRecords';
 import carRentalLogo from './assets/img/logo/logo.png';
 import AdminCarsDashboard from './components/admin/AdminCarsDashboard';
 
-function App() {
+// ====== Новият под-компонент, който живее ВЪТРЕ в <Router> ======
+function AppContent() {
+  const navigate = useNavigate(); // работи само вътре в Router контекст
+
   const [notification, setNotification] = useState(null);
   const [token, setToken] = useState(localStorage.getItem('token') || null);
 
@@ -30,13 +32,16 @@ function App() {
   const [isSticky, setIsSticky] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
+  const handleLogout = () => {
+    localStorage.removeItem('token');
+    setToken(null);
+    navigate('/login'); // ← плавна SPA навигация, БЕЗ reload
+  };
+
   useEffect(() => {
     if (token) {
       try {
-        // Декодираме средната част на токена (payload)
         const payload = JSON.parse(atob(token.split('.')[1]));
-
-        // Времето в токена е в секунди, а Date.now() е в милисекунди, затова умножаваме по 1000
         const isExpired = payload.exp * 1000 < Date.now();
 
         if (isExpired) {
@@ -45,7 +50,7 @@ function App() {
         }
       } catch (error) {
         console.error("Невалиден формат на токена", error);
-        handleLogout(); // Ако токенът е повреден, пак го трием
+        handleLogout();
       }
     }
 
@@ -73,18 +78,11 @@ function App() {
     };
   }, [token]);
 
-  const handleLogout = () => {
-    localStorage.removeItem('token');
-    setToken(null);
-    window.location.href = '/login';
-  };
-
   const closeMenu = () => setIsMenuOpen(false);
 
   return (
-    <Router>
+    <>
       <AlertBanner />
-      {/* ===== PRELOADER ===== */}
       {loading && (
         <div className="preloader">
           <div className="loader">
@@ -101,14 +99,12 @@ function App() {
       )}
 
       <div>
-        {/* ===== ГЛОБАЛНА ЛЕНТА ЗА НОТИФИКАЦИИ (Чист клас) ===== */}
         {notification && (
           <div className="global-notification">
             🔔 {notification.title}: {notification.message}
           </div>
         )}
 
-        {/* ===== СВЕТЪЛ ХЕДЪР ===== */}
         <Header
           token={token}
           handleLogout={handleLogout}
@@ -118,7 +114,6 @@ function App() {
           closeMenu={closeMenu}
         />
 
-        {/* ===== МАРШРУТИ / СЪДЪРЖАНИЕ (Чист клас) ===== */}
         <div className="main-content-wrapper">
           <Routes>
             <Route path="/" element={<Home />} />
@@ -131,10 +126,19 @@ function App() {
             <Route path="/admin/cars" element={<AdminCarsDashboard />} />
             <Route path="/vehicles/:id" element={<CarDetails />} />
             <Route path="/profile" element={<Profile />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </div>
       </div>
       <Footer />
+    </>
+  );
+}
+
+function App() {
+  return (
+    <Router>
+      <AppContent />
     </Router>
   );
 }
